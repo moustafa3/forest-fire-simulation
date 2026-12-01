@@ -22,4 +22,11 @@ public class Forest {
     public void setState(int row, int col, CellState state){
         grid[row][col] = Objects.requireNonNull(state);
     }
+
+    public int getHeight() {
+        return grid.length;
+    }
+    public int getWidth() {
+        return grid[0].length;
+    }
 }
