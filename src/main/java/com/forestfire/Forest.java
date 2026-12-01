@@ -29,4 +29,13 @@ public class Forest {
     public int getWidth() {
         return grid[0].length;
     }
+    public boolean hasBurningtree() {
+        for (int row = 0; row < getHeight(); row++) {
+            for (int col = 0; col < getWidth(); col++) {
+                if (grid[row][col] == CellState.BURNING) {
+                    return true;
+                }
+            }
+        }
+        return false;}
 }

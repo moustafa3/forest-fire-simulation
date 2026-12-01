@@ -32,4 +32,16 @@ class ForestTest{
         assertThrows(NullPointerException.class,
                 () -> forest.setState(1, 2, null));
     }
+    @Test
+    void hasBurningtree() {
+        Forest forest = new Forest(2, 3);
+
+        assertFalse(forest.hasBurningtree());
+
+        forest.setState(1, 2, CellState.BURNING);
+        assertTrue(forest.hasBurningtree());
+
+        forest.setState(1, 2, CellState.ASH);
+        assertFalse(forest.hasBurningtree());
+    }
 }
