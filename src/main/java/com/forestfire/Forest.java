@@ -1,6 +1,4 @@
 package com.forestfire;
-
-import com.sun.source.tree.ReturnTree;
 import java.util.Objects;
 
 public class Forest {

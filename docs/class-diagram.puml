@@ -1,0 +1,61 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Main {
+    {static} + main(args: String[]): void
+}
+
+class SimulationConfig {
+    - height: int
+    - width: int
+    - probability: double
+    - initialFires: String
+    + getProbability(): double
+    + createForest(): Forest
+}
+
+class Forest {
+    - grid: CellState[][]
+    + getHeight(): int
+    + getWidth(): int
+    + getState(row: int, col: int): CellState
+    + setState(row: int, col: int, state: CellState): void
+    + hasBurningtree(): boolean
+}
+
+enum CellState {
+    TREE
+    BURNING
+    ASH
+}
+
+class FireSimulation {
+    - probability: double
+    + nextStep(current: Forest): Forest
+    - trySpread(current: Forest, next: Forest, row: int, col: int): void
+}
+
+class SimulationWindow {
+    - forest: Forest
+    - simulation: FireSimulation
+    - step: int
+    - nextStep(): void
+    - refreshGrid(): void
+}
+
+Main ..> SimulationConfig
+Main ..> Forest
+Main ..> FireSimulation
+Main ..> SimulationWindow
+
+SimulationConfig ..> Forest
+FireSimulation ..> Forest
+
+Forest --> CellState
+
+SimulationWindow --> Forest
+SimulationWindow --> FireSimulation
+
+@enduml

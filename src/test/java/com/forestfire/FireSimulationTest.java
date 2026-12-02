@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FireSimulationTest {
     @Test
-    void shouldNotSpreadWhenProbabilityIsZero() {
+    void notSpreadWhenProbabilityIsZero() {
         Forest forest = new Forest(1, 3);
         forest.setState(0, 1, CellState.BURNING);
 
@@ -16,7 +16,7 @@ class FireSimulationTest {
         assertEquals(CellState.TREE, next.getState(0, 2));}
 
     @Test
-    void shouldSpreadToAdjacentCells() {
+    void spreadToAdjacentCells() {
         Forest forest = new Forest(3, 4);
         forest.setState(1, 1, CellState.BURNING);
 
@@ -37,7 +37,7 @@ class FireSimulationTest {
     }
 
     @Test
-    void shouldSpreadOnlyOneCellPerStep() {
+    void spreadOnlyOneCellPerStep() {
         Forest forest = new Forest(1, 3);
         forest.setState(0, 0, CellState.BURNING);
 
@@ -53,7 +53,7 @@ class FireSimulationTest {
     }
 
     @Test
-    void shouldNotSpreadToAsh() {
+    void notSpreadToAsh() {
         Forest forest = new Forest(1, 3);
         forest.setState(0, 0, CellState.ASH);
         forest.setState(0, 1, CellState.BURNING);
@@ -67,7 +67,7 @@ class FireSimulationTest {
     }
 
     @Test
-    void shouldRejectInvalidProbability() {
+    void rejectInvalidProbability() {
         assertThrows(IllegalArgumentException.class,
                 () -> new FireSimulation(-0.1));
 
@@ -76,4 +76,25 @@ class FireSimulationTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> new FireSimulation(Double.NaN));}
+
+    @Test
+    void simulationStopsWhenNoFireRemains() {
+        Forest forest = new Forest(1, 3);
+        forest.setState(0, 0, CellState.BURNING);
+
+        FireSimulation simulation = new FireSimulation(1);
+
+        forest = simulation.nextStep(forest);
+        assertTrue(forest.hasBurningtree());
+
+        forest = simulation.nextStep(forest);
+        assertTrue(forest.hasBurningtree());
+
+        forest = simulation.nextStep(forest);
+        assertFalse(forest.hasBurningtree());
+
+        assertEquals(CellState.ASH, forest.getState(0, 0));
+        assertEquals(CellState.ASH, forest.getState(0, 1));
+        assertEquals(CellState.ASH, forest.getState(0, 2));
+    }
 }

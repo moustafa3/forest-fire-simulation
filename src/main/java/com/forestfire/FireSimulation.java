@@ -5,6 +5,12 @@ public class FireSimulation {
 
     private final double probability;
     private final Random random = new Random();
+    public FireSimulation(double probability){
+        if(Double.isNaN(probability) || probability <0 || probability >1){
+            throw new IllegalArgumentException("Invalid propagation probability");
+        }
+        this.probability = probability;
+    }
     public Forest nextStep(Forest current){
         Forest next = new Forest(current.getHeight(),current.getWidth());
         for (int row =0;row<current.getHeight();row++){
@@ -24,13 +30,6 @@ public class FireSimulation {
             }
         }
         return next;
-    }
-
-    public FireSimulation(double probability){
-        if(Double.isNaN(probability) || probability <0 || probability >1){
-            throw new IllegalArgumentException("not valid propagation probability");
-        }
-        this.probability = probability;
     }
 
     private void trySpread(Forest current, Forest next, int row, int col) {

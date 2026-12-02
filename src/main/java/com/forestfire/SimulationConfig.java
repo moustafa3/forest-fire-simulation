@@ -34,8 +34,8 @@ public class SimulationConfig {
 
     public Forest createForest() {
         Forest forest = new Forest(height, width);
-        for (String position : initialFires.split(";")) {
-            String[] coordinates = position.split(",");
+        for (String position : initialFires.split(";", -1)) {
+            String[] coordinates = position.split(",", -1);
             if (coordinates.length != 2) {
                 throw new IllegalArgumentException("Invalid position: " + position);
             }

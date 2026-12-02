@@ -10,7 +10,7 @@ class SimulationConfigTest {
     @TempDir
     Path tempDir;
     @Test
-    void LoadConfiguration() throws IOException {
+    void loadConfiguration() throws IOException {
         Path path = writeConfig("""
                 height=3
                 width=4
@@ -30,7 +30,7 @@ class SimulationConfigTest {
     }
 
     @Test
-    void RejectMissingProperty() throws IOException {
+    void rejectMissingProperty() throws IOException {
         Path path = writeConfig("""
                 height=3
                 width=4
@@ -42,7 +42,7 @@ class SimulationConfigTest {
     }
 
     @Test
-    void RejectInvalidPosition() throws IOException {
+    void rejectInvalidPosition() throws IOException {
         Path path = writeConfig("""
                 height=3
                 width=4
